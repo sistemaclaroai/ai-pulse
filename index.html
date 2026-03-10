@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Pulse — La inteligencia artificial en tu bandeja</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f0e8;
+    --pulse: #e8380d;
+    --muted: #8a7f72;
+    --accent: #1a1a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.6;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid rgba(10,10,15,0.12);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .logo-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--pulse);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.7; }
+  }
+
+  .nav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-link:hover { color: var(--ink); }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+    position: relative;
+  }
+
+  .hero-left {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(10,10,15,0.12);
+    position: relative;
+  }
+
+  .edition-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: var(--pulse);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .edition-tag::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--pulse);
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--pulse);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #3a3530;
+    max-width: 420px;
+    margin-bottom: 3rem;
+  }
+
+  /* Stats row */
+  .stats {
+    display: flex;
+    gap: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(10,10,15,0.1);
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    display: block;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* Hero right — form panel */
+  .hero-right {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: 'AI PULSE';
+    position: absolute;
+    bottom: -2rem;
+    right: -1rem;
+    font-family: 'DM Serif Display', serif;
+    font-size: 12rem;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .form-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: rgba(245,240,232,0.45);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .form-sub {
+    font-size: 0.9rem;
+    color: rgba(245,240,232,0.55);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Plan toggle */
+  .plan-toggle {
+    display: flex;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 3px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+
+  .plan-btn {
+    padding: 0.5rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: rgba(245,240,232,0.5);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .plan-btn.active {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  /* Form fields */
+  .field {
+    margin-bottom: 1rem;
+  }
+
+  .field input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--paper);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+    border-radius: 3px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field input::placeholder { color: rgba(245,240,232,0.3); }
+  .field input:focus { border-color: rgba(255,255,255,0.4); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--pulse);
+    color: white;
+    border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn:hover { background: #c42d09; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .form-note {
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.3);
+    margin-top: 1rem;
+    line-height: 1.5;
+  }
+
+  /* Success / Error messages */
+  .msg {
+    display: none;
+    padding: 1rem;
+    border-radius: 3px;
+    font-size: 0.85rem;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .msg.success {
+    background: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #86efac;
+  }
+  .msg.error {
+    background: rgba(232, 56, 13, 0.15);
+    border: 1px solid rgba(232, 56, 13, 0.3);
+    color: #fca5a5;
+  }
+
+  /* Features section */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(10,10,15,0.12);
+  }
+
+  .feature {
+    padding: 3.5rem 4rem;
+    border-right: 1px solid rgba(10,10,15,0.12);
+  }
+  .feature:last-child { border-right: none; }
+
+  .feature-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--pulse);
+    margin-bottom: 1.25rem;
+  }
+
+  .feature h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .feature p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #5a5048;
+  }
+
+  /* Footer */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(10,10,15,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* Animations */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up:nth-child(1) { animation-delay: 0.1s; }
+  .fade-up:nth-child(2) { animation-delay: 0.25s; }
+  .fade-up:nth-child(3) { animation-delay: 0.4s; }
+  .fade-up:nth-child(4) { animation-delay: 0.55s; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    header { padding: 1.5rem 2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 2rem; border-right: none; border-bottom: 1px solid rgba(10,10,15,0.12); }
+    .hero-right { padding: 3rem 2rem; }
+    .features { grid-template-columns: 1fr; }
+    .feature { border-right: none; border-bottom: 1px solid rgba(10,10,15,0.12); padding: 2.5rem 2rem; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    AI Pulse
+  </div>
+  <a href="#suscribirse" class="nav-link">Suscribirse →</a>
+</header>
+
+<main>
+  <section class="hero">
+    <!-- Left -->
+    <div class="hero-left">
+      <div class="edition-tag fade-up">Newsletter semanal</div>
+      <h1 class="fade-up">La <em>IA</em> que<br>importa,<br>cada semana.</h1>
+      <p class="hero-desc fade-up">
+        Análisis profundo, noticias relevantes y casos de uso reales de inteligencia artificial. 
+        Sin ruido, sin hype. Solo lo que necesitas saber.
+      </p>
+      <div class="stats fade-up">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-noticias">23</span>
+          <span class="stat-label">Artículos analizados</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">Semanal</span>
+          <span class="stat-label">Frecuencia</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Libre de spam</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="hero-right" id="suscribirse">
+      <div class="form-label">Únete ahora</div>
+      <h2 class="form-title">Empieza gratis.<br>Actualiza cuando quieras.</h2>
+      <p class="form-sub">El plan gratuito incluye el resumen semanal. El plan Pro añade análisis diario, acceso anticipado y más.</p>
+
+      <div class="plan-toggle">
+        <button class="plan-btn active" onclick="setPlan('free', this)">Gratis</button>
+        <button class="plan-btn" onclick="setPlan('pro', this)">Pro</button>
+      </div>
+
+      <form id="sub-form" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="plan-value" value="free">
+
+        <div class="field">
+          <input type="text" id="nombre" placeholder="Tu nombre" autocomplete="given-name">
+        </div>
+        <div class="field">
+          <input type="email" id="email" placeholder="tu@email.com" required autocomplete="email">
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Suscribirme →
+        </button>
+
+        <div class="msg success" id="msg-success">
+          ✓ ¡Suscripción confirmada! Recibirás el próximo número en tu bandeja.
+        </div>
+        <div class="msg error" id="msg-error"></div>
+
+        <p class="form-note">Sin spam. Cancela cuando quieras con un clic.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature">
+      <div class="feature-num">01 — Investigación</div>
+      <h3>Noticias curadas, no generadas</h3>
+      <p>Seleccionamos las noticias más relevantes del mundo de la IA cada semana. Análisis real, no resúmenes automáticos.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">02 — Claridad</div>
+      <h3>Explica lo difícil en simple</h3>
+      <p>Modelos, papers, lanzamientos y tendencias. Todo explicado con el contexto que necesitas para entender qué importa y qué no.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">03 — Práctica</div>
+      <h3>Casos de uso que puedes usar</h3>
+      <p>No solo teoría. Cada número incluye aplicaciones reales, herramientas probadas y flujos de trabajo que puedes implementar hoy.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="footer-copy">© 2026 AI Pulse — Newsletter de Inteligencia Artificial</span>
+  <span class="footer-copy">Hecho con OpenClaw</span>
+</footer>
+
+<script>
+  // Config — actualiza esta URL cuando tengas una permanente
+  const API_URL = 'https://wishlist-ringtones-glow-watching.trycloudflare.com/api/suscribir';
+
+  function setPlan(plan, btn) {
+    document.getElementById('plan-value').value = plan;
+    document.querySelectorAll('.plan-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const email = document.getElementById('email').value.trim();
+    const nombre = document.getElementById('nombre').value.trim();
+    const plan = document.getElementById('plan-value').value;
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    try {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, nombre, plan })
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        document.getElementById('sub-form').style.display = 'none';
+        document.getElementById('msg-success').style.display = 'block';
+      } else {
+        const err = document.getElementById('msg-error');
+        err.textContent = '✕ ' + (data.error || 'Error al suscribirse. Intenta de nuevo.');
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Suscribirme →';
+      }
+    } catch (err) {
+      const errEl = document.getElementById('msg-error');
+      errEl.textContent = '✕ Error de conexión. Intenta de nuevo.';
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Suscribirme →';
+    }
+  }
+
+  // Cargar contador de suscriptores
+  fetch('https://wishlist-ringtones-glow-watching.trycloudflare.com/api/suscriptores/count')
+    .then(r => r.json())
+    .then(d => {
+      if (d.total > 0) {
+        const el = document.createElement('div');
+        el.className = 'stat-item';
+        el.innerHTML = `<span class="stat-num">${d.total}</span><span class="stat-label">Suscriptores</span>`;
+        document.querySelector('.stats').appendChild(el);
+      }
+    }).catch(() => {});
+</script>
+</body>
+</html>
